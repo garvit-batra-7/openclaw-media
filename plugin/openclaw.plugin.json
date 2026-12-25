@@ -1,0 +1,48 @@
+{
+  "id": "media-control",
+  "name": "Media Control",
+  "description": "Control Spotify and browser playback, set volume, and play Spotify, YouTube, Netflix, JioHotstar and pasted links.",
+  "version": "1.0.0",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "country": {
+        "type": "string",
+        "description": "Two-letter country for the Netflix and JioHotstar catalogue. Default: IN."
+      },
+      "hotstarSearchUrl": {
+        "type": "string",
+        "description": "JioHotstar search URL with {q} where the title goes."
+      }
+    }
+  },
+  "activation": {
+    "onStartup": true
+  },
+  "contracts": {
+    "tools": [
+      "media_control",
+      "play_youtube",
+      "open_streaming",
+      "play_spotify",
+      "play_link"
+    ]
+  },
+  "toolMetadata": {
+    "media_control": {
+      "optional": true
+    },
+    "play_youtube": {
+      "optional": true
+    },
+    "open_streaming": {
+      "optional": true
+    },
+    "play_spotify": {
+      "optional": true
+    },
+    "play_link": {
+      "optional": true
+    }
+  }
+}

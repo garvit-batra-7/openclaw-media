@@ -1,0 +1,9 @@
+# Your own settings
+brave-extension/profiles.js
+
+# Made by the tools
+*.log
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]

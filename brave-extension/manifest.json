@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Openclaw profile picker",
+  "version": "1.4.1",
+  "description": "Lets Openclaw on this computer pick your profile and control the video on Netflix and JioHotstar.",
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*", "https://www.hotstar.com/*", "https://www.jiohotstar.com/*"],
+      "js": ["profiles.js", "picker.js", "control.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.netflix.com/*"],
+      "js": ["netflix-page.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
